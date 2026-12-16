@@ -1,14 +1,24 @@
 import os
-from pathlib import Path
 
-TEMPLATE = "Balance: ${balance}. At {time} you bought a ${price} inflatable hot tub for a balcony you do not have. We're as surprised as you'll be at sunrise."
+PURCHASE = "a $612 karaoke machine"
+WHEN = "2:04 a.m."
+BALANCE = "$38.17"
 
-def main() -> None:
-    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out.mkdir(parents=True, exist_ok=True)
-    text = TEMPLATE.format(balance="38.04", time="2:07 a.m.", price="212")
-    assert len(text) < 180
-    (out / "entry.txt").write_text(text + "\n", encoding="utf-8")
+
+def text_message():
+    opening = f"You bought {PURCHASE} at {WHEN},"
+    twist = "so I've officially promoted myself from bank account to bandmate;"
+    tail = f"balance {BALANCE}, rehearsal is entirely your problem."
+    return " ".join([opening, twist, tail])
+
+
+def main():
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or "."
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, "entry.txt")
+    with open(target, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text_message() + "\n")
+
 
 if __name__ == "__main__":
     main()
